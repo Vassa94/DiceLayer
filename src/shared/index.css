@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+:root {
+  --wood-darkest: #140b07;
+  --wood-dark: #1f120b;
+  --wood-mid: #2c1910;
+  --wood-light: #3d2417;
+  --velvet-deep: #24060b;
+  --velvet-mid: #460c16;
+  --velvet-bright: #681322;
+  --brass-dark: #7a5724;
+  --brass-mid: #c79a4b;
+  --brass-bright: #ebd094;
+  --ivory: #f6ebd8;
+  --parchment: #c6b092;
+  --parchment-muted: #8f775d;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(20, 11, 7, 0.5);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(199, 154, 75, 0.35);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(199, 154, 75, 0.6);
+  }
+}
+
+/* Classic tabletop serif for titles, headers, and dice totals */
+.font-tabletop {
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+}
+
+/* Rich dark walnut / mahogany wood surface with subtle procedural woodgrain */
+.wood-bg {
+  background-color: #180e09;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 210, 160, 0.018) 0px,
+      rgba(255, 210, 160, 0.018) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      87deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 3px,
+      transparent 3px,
+      transparent 17px
+    ),
+    radial-gradient(ellipse at 50% 0%, #311c11 0%, #180e09 70%, #100805 100%);
+}
+
+/* Carved mahogany panel with top light bevel and brass hairline */
+.wood-panel {
+  background-color: #23140c;
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 215, 170, 0.022) 0px,
+      rgba(255, 215, 170, 0.022) 1px,
+      transparent 1px,
+      transparent 11px
+    ),
+    linear-gradient(180deg, #2d1a10 0%, #20120b 100%);
+  border: 1px solid rgba(199, 154, 75, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(235, 208, 148, 0.14),
+    0 6px 18px rgba(0, 0, 0, 0.48);
+}
+
+/* Polished mahogany header plank */
+.wood-header {
+  background-color: #1f110a;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 215, 170, 0.025) 0px,
+      rgba(255, 215, 170, 0.025) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    linear-gradient(180deg, #321d12 0%, #1d1009 100%);
+  border-bottom: 1px solid rgba(199, 154, 75, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(235, 208, 148, 0.18),
+    0 4px 16px rgba(0, 0, 0, 0.55);
+}
+
+/* Recessed crimson velvet felt dice tray with soft sheen & inner shadow */
+.velvet-tray {
+  background-color: #460c16;
+  background-image:
+    radial-gradient(circle at 25% 18%, rgba(160, 32, 54, 0.42) 0%, transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(28, 3, 8, 0.72) 0%, transparent 60%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 220, 220, 0.016) 0px,
+      rgba(255, 220, 220, 0.016) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(160deg, #5a111e 0%, #3a0912 52%, #26050b 100%);
+  border: 2px solid #4c2d1b;
+  box-shadow:
+    inset 0 4px 18px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(199, 154, 75, 0.28),
+    0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Luxury crimson velvet + antique brass primary action button */
+.velvet-cta {
+  background-image: linear-gradient(180deg, #861728 0%, #640f1d 55%, #4b0a15 100%);
+  border: 1px solid rgba(235, 208, 148, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 185, 0.35),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.45),
+    0 8px 22px rgba(20, 3, 6, 0.7);
+}
+
+.velvet-cta:hover:not(:disabled) {
+  background-image: linear-gradient(180deg, #9a1b2f 0%, #741222 55%, #580c19 100%);
+  border-color: #f3dc9f;
+}
+
+/* TV Overlay handcrafted mahogany + velvet plaque */
+.plaque-surface {
+  background-color: #21120b;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(122, 20, 36, 0.55) 0%, rgba(45, 10, 17, 0.35) 50%, transparent 80%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 215, 170, 0.022) 0px,
+      rgba(255, 215, 170, 0.022) 2px,
+      transparent 2px,
+      transparent 12px
+    ),
+    linear-gradient(180deg, #2d180f 0%, #190d08 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 220, 159, 0.35),
+    inset 0 0 0 4px rgba(25, 13, 8, 0.75),
+    inset 0 0 0 5px rgba(199, 154, 75, 0.35),
+    0 24px 60px rgba(0, 0, 0, 0.82);
+}
+
+/* Engraved dark wood input */
+.wood-input {
+  background-color: #140b07;
+  border: 1px solid rgba(199, 154, 75, 0.28);
+  color: #f6ebd8;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.wood-input:focus {
+  outline: none;
+  border-color: #dfc07c;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(223, 192, 124, 0.35);
+}
+
+/* Subtle brass rivet dot for decorative corners */
+.brass-rivet {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #f7e4b0 0%, #b9893d 65%, #664618 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-out {
+  animation: fadeOut 0.45s ease-in forwards;
+}

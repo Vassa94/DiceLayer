@@ -1,0 +1,8 @@
+node_modules
+dist
+public/assets/dice-box
+src-tauri/target
+src-tauri/mobile-dist
+src-tauri/gen
+*.log
+.DS_Store

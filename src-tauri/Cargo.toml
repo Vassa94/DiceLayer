@@ -1,0 +1,23 @@
+[package]
+name = "dicelayer"
+version = "0.1.0"
+description = "3D Tabletop Dice Overlay with DM Control & LAN Mobile Roller"
+authors = ["DiceLayer"]
+edition = "2021"
+
+[lib]
+name = "dicelayer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws"] }
+futures-util = "0.3"
+local-ip-address = "0.6"
+uuid = { version = "1", features = ["v4"] }
