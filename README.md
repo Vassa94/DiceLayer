@@ -1,7 +1,5 @@
 # DiceLayer
 
-[Leer en Español](README.es.md)
-
 A transparent 3D dice overlay built for in-person tabletop RPG sessions with a two-screen setup.
 
 I built this because I run D&D sessions from **Obsidian** on my laptop while using a **TV as a second screen** for player maps and handouts. Instead of running a heavy VTT or alt-tabbing every time someone needs to roll, **DiceLayer** sits as a transparent, click-through layer over the TV so 3D physics dice roll directly on top of your maps—while you control everything from a compact window next to your notes.
