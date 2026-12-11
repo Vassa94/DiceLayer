@@ -1,118 +1,121 @@
 # DiceLayer
 
-Lanzador de dados 3D pensado para mesas presenciales de rol con doble pantalla.
+[Leer en Español](README.es.md)
 
-Nació de un problema simple: masterear D&D con Obsidian en la notebook y un televisor conectado como segunda pantalla para mostrar mapas e imágenes a los jugadores. En vez de abrir un VTT pesado o cambiar de ventana cada vez que hace falta tirar un dado, **DiceLayer** coloca una capa transparente sobre la TV donde ruedan los dados 3D con físicas reales, mientras el Master controla todo desde una ventana chica al costado de sus notas.
+A transparent 3D dice overlay built for in-person tabletop RPG sessions with a two-screen setup.
 
-Además, incluye un servidor Wi-Fi local con código QR para que los jugadores puedan lanzar sus propios dados en la TV directamente desde el celular, con su nombre y color.
+I built this because I run D&D sessions from **Obsidian** on my laptop while using a **TV as a second screen** for player maps and handouts. Instead of running a heavy VTT or alt-tabbing every time someone needs to roll, **DiceLayer** sits as a transparent, click-through layer over the TV so 3D physics dice roll directly on top of your maps—while you control everything from a compact window next to your notes.
+
+It also embeds a local Wi-Fi web server with a toggleable QR code on the TV, so players at the table can scan it with their phones, pick their character name and dice color, and roll onto the TV without installing anything.
 
 <!--
-  Tip: antes de subir a GitHub, puedes reemplazar este bloque con una captura o GIF de la TV + el panel DM:
-  ![DiceLayer en acción](docs/preview.gif)
+  Tip: drop a short GIF or screenshot here once captured:
+  ![DiceLayer in action](docs/preview.gif)
 -->
 
-## Descarga
+## Download
 
-No hace falta instalar Node ni Rust para usar la app. Ve a la sección **Releases** de este repositorio y descarga el instalador para tu sistema:
+You don't need Node.js or Rust to use DiceLayer. Grab the installer for your OS from the [**Latest Release**](https://github.com/Vassa94/DiceLayer/releases/latest):
 
-- **Windows:** `.exe` (NSIS) o `.msi`
-- **macOS:** `.dmg` (Apple Silicon / Intel)
-- **Linux:** `.AppImage` o `.deb`
+- **Windows:** `DiceLayer_0.1.0_x64-setup.exe` (recommended) or `.msi`
+- **macOS:** `aarch64.dmg` (Apple Silicon M1–M4) or `x64.dmg` (Intel)
+- **Linux:** `.AppImage`, `.deb`, or `.rpm`
 
-> Al ser un proyecto indie sin certificado comercial de firma, Windows SmartScreen o macOS Gatekeeper pueden mostrar una advertencia la primera vez que lo abres.
-
----
-
-## Qué hace
-
-### Overlay transparente para la TV
-- Ventana sin bordes, siempre encima y *click-through* (puedes mover mapas, hacer zoom en imágenes o usar Obsidian/navegador debajo sin que el overlay estorbe).
-- Dados poliédricos 3D (`d4`, `d6`, `d8`, `d10`, `d12`, `d20`, `d100`) con físicas reales y sombras sobre fondo transparente usando `@3d-dice/dice-box`.
-- Muestra quién lanzó, la etiqueta de la tirada (ej. *Ataque*, *Salvación*), el desglose de cada dado, el modificador y el total.
-- Destaque visual y sonoro para **Crítico Natural (20)** y **Pifia Natural (1)** en `d20`.
-- Cola de tiradas (si dos jugadores tiran a la vez, no se pisan entre sí) y desvanecimiento automático configurable para dejar el mapa despejado.
-- Sonido real de dados sobre madera (grabaciones CC0) con opción de silenciar.
-
-### Panel compacto para el Master
-- Pensado para ocupar poco espacio al lado de Obsidian o tus notas.
-- Selección rápida de dados (clic izquierdo suma, clic derecho resta), modificador (`-99` a `+99`), **Ventaja / Desventaja**, nombre editable (útil para tirar como un monstruo o NPC), etiquetas rápidas y selector de color.
-- Selector de pantalla para elegir en qué monitor/TV va el overlay, ajuste de escala de los dados 3D y tiempo de desvanecimiento.
-- Historial en vivo de todas las tiradas de la sesión (tanto del DM como de los jugadores).
-
-### Modo celulares por Wi-Fi local (QR en la TV)
-- Desde el panel DM puedes activar el servidor local y mostrar un **código QR flotante en una esquina de la TV**.
-- Los jugadores escanean el QR desde el celular (sin instalar apps, solo estando en el mismo Wi-Fi), eligen su nombre de personaje y color de dado, y tiran directo hacia la TV.
-- Los resultados vuelven en tiempo real al teléfono por WebSocket y quedan en el historial de la mesa.
-- El DM puede ver quién está conectado y pausar o reanudar las tiradas de jugadores en cualquier momento.
-
-### Idiomas incluidos
-Disponible en **Español**, **English**, **Português (Brasil)**, **Français**, **Deutsch** y **简体中文**. El panel DM sincroniza el idioma con la TV, mientras que cada jugador puede elegir su propio idioma en el celular.
+> Because this is an indie open-source project without a paid code-signing certificate, Windows SmartScreen or macOS Gatekeeper may show a first-run warning.
 
 ---
 
-## Cómo usarlo en una partida
+## Features
 
-1. Abre **DiceLayer**. El panel del Master aparecerá en tu pantalla y el overlay transparente se ubicará automáticamente en la pantalla secundaria (si tienes más de una).
-2. Si necesitas cambiar de monitor, abre la pestaña **TV y Celulares** y elige la pantalla correcta.
-3. Arma tu tirada desde **Lanzar** y pulsa **Lanzar en TV**.
-4. *(Opcional)* Si quieres que los jugadores tiren desde sus teléfonos:
-   - Pulsa **QR TV** arriba a la derecha (o activa el servidor desde **TV y Celulares**).
-   - La primera vez que lo actives en Windows, acepta el permiso del Firewall para **redes privadas**.
-   - Cuando todos hayan escaneado el código en la TV, vuelve a pulsar **QR TV** para ocultarlo.
+### Transparent TV Overlay
+- Borderless, always-on-top, **click-through** window — keep zooming maps, switching images, or using Obsidian underneath without interference.
+- Full polyhedral D&D set (`d4`, `d6`, `d8`, `d10`, `d12`, `d20`, `d100`) with real 3D physics and shadows on a transparent canvas (`@3d-dice/dice-box`).
+- Result plaque showing who rolled, optional roll label (e.g. *Attack*, *Saving Throw*), individual dice breakdown, modifier, and total.
+- Distinct visual and audio highlights for **Natural 20 (Critical)** and **Natural 1 (Fumble)**.
+- Roll queue so simultaneous player rolls don't overwrite each other, plus configurable auto-fade so your map stays unobstructed.
+- Real recorded dice-on-hardwood sound effects (CC0) with a mute toggle.
+
+### Compact DM Control Panel
+- Small mahogany-and-crimson-velvet tabletop tray designed to sit neatly beside Obsidian or your session notes.
+- Fast dice builder (left-click adds, right-click removes), modifiers (`-99` to `+99`), **Advantage / Disadvantage**, editable roller name (great for rolling as NPCs or monsters), quick labels, and custom dice colors.
+- Monitor picker to send the overlay to your TV in one click, 3D dice scale slider, and auto-fade timing.
+- Live session roll history across the DM and all connected players.
+
+### LAN Mobile Roller (QR Code on TV)
+- Toggle the built-in local Wi-Fi server and show a floating **QR code directly on the TV**.
+- Players scan it from their phone browser (same Wi-Fi, no app install), set their name and dice color, and roll straight onto the TV.
+- Results sync back to every connected phone in real time over WebSockets.
+- See who is connected and pause/resume player rolls whenever you need the table's attention.
+
+### Multi-Language Support
+Includes **English**, **Español**, **Português (Brasil)**, **Français**, **Deutsch**, and **简体中文**. The DM panel syncs its language with the TV overlay, and each player can independently pick their preferred language on their phone.
 
 ---
 
-## Stack técnico
+## Session Workflow
 
-- **Escritorio y ventanas:** [Tauri v2](https://v2.tauri.app/) (Rust) — liviano (~10–15 MB) y multiplataforma (Windows, macOS y Linux).
-- **Servidor LAN y WebSockets:** [Axum](https://github.com/tokio-rs/axum) + Tokio embebido en Rust, sirviendo la interfaz móvil como un único archivo HTML autocontenido (`vite-plugin-singlefile`).
-- **Frontend:** React, TypeScript, Vite y Tailwind CSS.
-- **Motor 3D:** [`@3d-dice/dice-box`](https://github.com/3d-dice/dice-box) (Babylon.js + Ammo.js WASM).
+1. Open **DiceLayer**. The DM panel opens on your primary screen and the transparent overlay automatically targets your secondary display (TV) if connected.
+2. Need to switch displays? Open the **TV & Phones** tab and pick the right monitor.
+3. Build a roll in the **Roll** tab and click **Roll on TV**.
+4. *(Optional)* To let players roll from their phones:
+   - Click **TV QR** in the top bar (or enable Wi-Fi under **TV & Phones**).
+   - On Windows, allow private-network access if the Firewall prompt appears the first time.
+   - Once everyone has scanned the QR code, click **TV QR** again to hide it.
 
-### Estructura del proyecto
+---
+
+## Tech Stack
+
+- **Desktop & Multi-Window Core:** [Tauri v2](https://v2.tauri.app/) (Rust) — ~3.5 MB Windows installer, cross-platform.
+- **Embedded LAN Server & WebSockets:** [Axum](https://github.com/tokio-rs/axum) + Tokio serving the mobile UI as a single self-contained HTML bundle (`vite-plugin-singlefile`).
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS.
+- **3D Dice Engine:** [`@3d-dice/dice-box`](https://github.com/3d-dice/dice-box) (Babylon.js + Ammo.js WASM).
+
+### Project Structure
 
 ```text
 ├── src/
-│   ├── dm/         # Panel de control del Master
-│   ├── overlay/    # Ventana transparente 3D + placa de resultado + QR
-│   ├── mobile/     # Interfaz web LAN para celulares
-│   └── shared/     # Tipos, notación de dados, audio e i18n (6 idiomas)
+│   ├── dm/         # Compact DM control panel
+│   ├── overlay/    # Transparent 3D TV overlay + result plaque + QR placard
+│   ├── mobile/     # LAN mobile web roller
+│   └── shared/     # Shared types, dice notation, audio, and 6-language i18n
 └── src-tauri/
     └── src/
-        ├── lib.rs      # Comandos Tauri, monitores y ventanas
-        ├── server.rs   # Servidor HTTP + WebSocket (Axum)
-        └── state.rs    # Estado compartido de la mesa
+        ├── lib.rs      # Tauri commands, monitor detection, and window lifecycle
+        ├── server.rs   # Embedded HTTP + WebSocket server (Axum)
+        └── state.rs    # Shared table state
 ```
 
 ---
 
-## Desarrollo y compilación
+## Building from Source
 
-### Requisitos
-- [Node.js](https://nodejs.org/) (v20 o superior) y [pnpm](https://pnpm.io/)
-- [Rust y Cargo](https://www.rust-lang.org/)
-- Prerrequisitos del sistema para [Tauri v2](https://v2.tauri.app/start/prerequisites/) (en Windows: WebView2 y Visual Studio C++ Build Tools)
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v20+) and [pnpm](https://pnpm.io/)
+- [Rust & Cargo](https://www.rust-lang.org/)
+- Platform prerequisites for [Tauri v2](https://v2.tauri.app/start/prerequisites/)
 
-### Correr en desarrollo
+### Run in Development
 
 ```bash
 pnpm install
 pnpm run tauri:dev
 ```
 
-> Nota para Windows: el servidor de desarrollo de Vite corre en el puerto `5173` para evitar conflictos con rangos de puertos reservados por Hyper-V/WSL2.
+> Windows note: Vite runs on port `5173` to avoid common Hyper-V/WSL2 reserved port ranges.
 
-### Generar instalador / ejecutable
+### Build Native Installers
 
 ```bash
 pnpm run tauri:build
 ```
 
-Los instaladores generados (`.exe` / `.msi` en Windows, `.dmg` en macOS, `.AppImage` / `.deb` en Linux) quedan en `src-tauri/target/release/bundle/`.
+Generated installers appear under `src-tauri/target/release/bundle/`.
 
 ---
 
-## Créditos y licencias
+## Credits & Licenses
 
-- Motor de físicas y dados 3D: [`@3d-dice/dice-box`](https://github.com/3d-dice/dice-box) (MIT).
-- Efectos de sonido de dados sobre madera: grabaciones de dominio público (**CC0 1.0**) provenientes de [Kenney Casino Audio](https://kenney.nl/assets/casino-audio) y Freesound.
+- Licensed under the [MIT License](LICENSE).
+- 3D dice physics engine: [`@3d-dice/dice-box`](https://github.com/3d-dice/dice-box) (MIT).
+- Hardwood dice audio samples: **CC0 1.0 Public Domain** recordings from [Kenney Casino Audio](https://kenney.nl/assets/casino-audio) and Freesound.
